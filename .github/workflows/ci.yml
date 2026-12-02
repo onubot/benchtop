@@ -1,0 +1,75 @@
+name: CI
+
+# Full inference needs 15.6 GB of model weights, which does not belong on a CI runner.
+# What runs here is everything that can be checked without them: linting, and proof that
+# the numpy decoder still matches the original PyTorch implementation. That test needs
+# only the decoder files — a few hundred kilobytes.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Lint
+        working-directory: model
+        run: uv run --extra dev ruff check src tests
+
+  decoder-equivalence:
+    # The project's core numerical claim: dropping PyTorch changed no results.
+    # If this fails, the saving is not safe to keep.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Verify numpy decoder matches PyTorch
+        working-directory: model
+        run: uv run --extra dev --extra verify pytest tests/test_decoder_matches_torch.py -v
+
+  workbench:
+    # The workbench has no build step by design, so there is nothing to compile —
+    # but a syntax error in its one script would ship silently.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check the workbench script parses
+        run: |
+          python3 - <<'PY'
+          import re, pathlib, subprocess, tempfile, sys
+          html = pathlib.Path('workbench/index.html').read_text()
+          scripts = re.findall(r'<script(?![^>]*src=)[^>]*>(.*?)</script>', html, re.S)
+          assert scripts, 'no inline script found in workbench/index.html'
+          for i, s in enumerate(scripts):
+              with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False) as f:
+                  f.write(s); path = f.name
+              r = subprocess.run(['node', '--check', path], capture_output=True, text=True)
+              if r.returncode:
+                  print(f'script {i} failed to parse:\n{r.stderr}'); sys.exit(1)
+          print(f'{len(scripts)} inline script(s) parse cleanly')
+          PY
+
+  no-unsourced-data:
+    # House rule, enforced: no placeholder or illustrative figures reach the workbench.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject placeholder markers
+        run: |
+          if grep -rniE 'UI-TEST|lorem ipsum|FIXME: *fake|placeholder (data|value|number)' \
+               workbench/ examples/ 2>/dev/null; then
+            echo "::error::Placeholder data found. Every figure must come from a real run or a citation."
+            exit 1
+          fi
+          echo "No placeholder markers found."

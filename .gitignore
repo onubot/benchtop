@@ -1,0 +1,21 @@
+# Model weights and converted checkpoints — gigabytes, and re-downloadable
+models/
+*.safetensors
+*.gguf
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Run output and logs
+logs/
+model/runs/
+workbench/runs/*.json
+
+# OS
+.DS_Store
+
+# the recorded example run ships, so the workbench works on clone
+!workbench/runs/latest.js
