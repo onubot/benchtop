@@ -41,8 +41,8 @@ a concrete thing we cannot build in a webview. Not before both.
 
 ---
 
-### D3 · Python sidecar for inference, behind an interface
-**2026-12-02**
+### D3 · ~~Python sidecar for inference~~ — **superseded by D3a**
+**2026-12-02, superseded the same day**
 
 Inference runs in a Python process that the app supervises. The calling code does not
 know that.
@@ -57,6 +57,36 @@ is gone.
 Apple silicon, or a packaging problem we cannot solve. No head-to-head comparison of
 `candle` / `mistral.rs` / `mlx-rs` exists as of writing — if you produce one, that is a
 genuinely valuable contribution.
+
+---
+
+### D3a · Swift sidecar for inference
+**2026-12-02**
+
+Inference runs in a Swift process built on MLX Swift, supervised by the application.
+Python remains the reference implementation and the research path.
+
+**Why.** MLX has official Swift bindings. A Swift sidecar is a native binary: no
+interpreter to bundle, a far smaller installer, and a clean process boundary for Tauri to
+manage. For a desktop application distributed to people who should not have to think
+about Python environments, that is the right shape.
+
+**The cost, stated plainly because it is real.** This makes the cross-platform port
+harder, and that port is the contribution we most want. With a Python sidecar, a
+contributor adding Linux support swaps the inference backend and keeps everything around
+it. With a Swift sidecar they must write a second sidecar in another language, and
+reimplement the prompt construction, the decoder and the result format along the way. We
+have traded a backend swap for a rewrite.
+
+**How we intend to limit that cost.** Keep the model-specific logic — prompt
+construction, the decoder, the result schema — in a thin layer with one specification and
+two implementations, so a third host reimplements inference only. If that layer drifts
+between Swift and Python, this decision has failed and should be reversed.
+
+**What would change our mind.** The Swift and Python paths producing different numbers,
+or the Swift implementation stalling while the Python one moves. Both are measurable: the
+decoder equivalence test already in CI is the template — any second implementation must
+pass the same check against the same inputs.
 
 ---
 

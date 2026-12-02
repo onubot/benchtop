@@ -52,7 +52,7 @@ platforms.
 Today: Python, `mlx-lm`, Apple silicon only. For a distributable desktop app there are
 two paths.
 
-**(a) Python as a Tauri sidecar — recommended to start.** Tauri can ship and supervise
+**(a) Python as a Tauri sidecar.** Tauri can ship and supervise
 a sidecar process. Keeps today's working code. Keeps MLX, which measured highest
 throughput among Apple silicon runtimes in the one independent benchmark found
 (arXiv 2511.05502, comparing MLX, MLC-LLM, llama.cpp, Ollama and PyTorch MPS; no Rust
@@ -65,7 +65,7 @@ exists as of this writing; `mlx-rs` is a binding layer rather than a finished ru
 and Metal support in `mistral.rs` has had reported bugs. This is a rewrite with real
 risk and no user-visible benefit on day one.
 
-**Decision: start with (a), keep the inference layer behind a trait so (b) stays open.**
+**Decision (revised 2026-12-02): a Swift sidecar on MLX Swift — see DECISIONS.md D3a.** Python remains the reference implementation. Model-specific logic (prompt construction, decoder, result schema) stays in a thin layer with one specification and two implementations, so a future host reimplements inference only.
 Revisit when there is evidence, not before.
 
 ## 4. What makes this a project rather than a demo
