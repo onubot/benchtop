@@ -1,11 +1,11 @@
 window.CELLGEMMA_RUN = {
- "generated_at": "2026-12-02T05:45:14+00:00",
+ "generated_at": "2026-12-02T07:51:41+00:00",
  "model": {
   "id": "google/cellgemma-e4b",
   "quantization": "8-bit",
   "license": "Apache-2.0",
   "released": "2026-12-01",
-  "load_seconds": 3.9,
+  "load_seconds": 4.8,
   "quantization_caveat": null
  },
  "machine": {
@@ -25,8 +25,8 @@ window.CELLGEMMA_RUN = {
  },
  "cells_run": 8,
  "timing": {
-  "median_seconds": 34.22,
-  "total_seconds": 301.87
+  "median_seconds": 34.35,
+  "total_seconds": 305.5
  },
  "first_run": {
   "dataset": "tahoe",
@@ -36,616 +36,628 @@ window.CELLGEMMA_RUN = {
   "n_genes_measured": 19720,
   "n_up": 300,
   "n_down": 300,
-  "seconds": 34.22,
+  "seconds": 34.0,
   "quantization": "8-bit",
   "model_called": [
    {
     "gene": "SERPINE1",
     "direction": "down",
-    "rank": 1,
-    "lfc": -0.4379,
-    "baseline_expr": 1.5791
+    "rank": 0,
+    "lfc": -0.4434,
+    "baseline_expr": 1.5736
    },
    {
     "gene": "FNDC3B",
     "direction": "down",
-    "rank": 5,
-    "lfc": -0.4051,
-    "baseline_expr": 1.3011
+    "rank": 4,
+    "lfc": -0.4105,
+    "baseline_expr": 1.2957
    },
    {
     "gene": "NDRG1",
     "direction": "down",
-    "rank": 7,
-    "lfc": -0.3739,
-    "baseline_expr": 1.1683
+    "rank": 10,
+    "lfc": -0.3574,
+    "baseline_expr": 1.1848
    },
    {
     "gene": "MDM2",
     "direction": "down",
-    "rank": 0,
-    "lfc": -0.3604,
-    "baseline_expr": 1.0973
-   },
-   {
-    "gene": "PDE4D",
-    "direction": "down",
-    "rank": 8,
-    "lfc": -0.356,
-    "baseline_expr": 0.9698
-   },
-   {
-    "gene": "CA12",
-    "direction": "down",
     "rank": 2,
-    "lfc": -0.3546,
-    "baseline_expr": 0.951
-   },
-   {
-    "gene": "HSP90AA1",
-    "direction": "up",
-    "rank": 2,
-    "lfc": 0.3398,
-    "baseline_expr": 0.661
-   },
-   {
-    "gene": "IGFBP3",
-    "direction": "down",
-    "rank": 11,
-    "lfc": -0.3296,
-    "baseline_expr": 0.5466
+    "lfc": -0.3498,
+    "baseline_expr": 1.1078
    },
    {
     "gene": "MYH9",
     "direction": "up",
-    "rank": 25,
-    "lfc": 0.319,
-    "baseline_expr": 0.7445
+    "rank": 17,
+    "lfc": 0.3485,
+    "baseline_expr": 0.774
    },
    {
-    "gene": "PTPRJ",
+    "gene": "PDE4D",
     "direction": "down",
-    "rank": 3,
-    "lfc": -0.3104,
-    "baseline_expr": 0.7391
+    "rank": 11,
+    "lfc": -0.3399,
+    "baseline_expr": 0.986
    },
    {
-    "gene": "GRB10",
-    "direction": "down",
-    "rank": 6,
-    "lfc": -0.3066,
-    "baseline_expr": 0.7429
-   },
-   {
-    "gene": "SMAD3",
-    "direction": "down",
-    "rank": 4,
-    "lfc": -0.3057,
-    "baseline_expr": 1.01
-   },
-   {
-    "gene": "USP34",
-    "direction": "down",
-    "rank": 14,
-    "lfc": -0.2971,
-    "baseline_expr": 0.8886
-   },
-   {
-    "gene": "HSP90AB1",
+    "gene": "HSP90AA1",
     "direction": "up",
-    "rank": 42,
-    "lfc": 0.2877,
-    "baseline_expr": 1.0645
-   },
-   {
-    "gene": "ITGB1",
-    "direction": "down",
-    "rank": 13,
-    "lfc": -0.28,
-    "baseline_expr": 1.0255
+    "rank": 5,
+    "lfc": 0.3281,
+    "baseline_expr": 0.6493
    },
    {
     "gene": "PARD3",
     "direction": "down",
-    "rank": 22,
-    "lfc": -0.2754,
-    "baseline_expr": 0.7741
+    "rank": 8,
+    "lfc": -0.3215,
+    "baseline_expr": 0.728
+   },
+   {
+    "gene": "SMAD3",
+    "direction": "down",
+    "rank": 1,
+    "lfc": -0.3214,
+    "baseline_expr": 0.9943
+   },
+   {
+    "gene": "CA12",
+    "direction": "down",
+    "rank": 3,
+    "lfc": -0.3176,
+    "baseline_expr": 0.9879
+   },
+   {
+    "gene": "CA12",
+    "direction": "down",
+    "rank": 9,
+    "lfc": -0.3176,
+    "baseline_expr": 0.9879
+   },
+   {
+    "gene": "GRB10",
+    "direction": "down",
+    "rank": 7,
+    "lfc": -0.3015,
+    "baseline_expr": 0.748
+   },
+   {
+    "gene": "USP34",
+    "direction": "down",
+    "rank": 13,
+    "lfc": -0.3005,
+    "baseline_expr": 0.8852
+   },
+   {
+    "gene": "PTPRJ",
+    "direction": "down",
+    "rank": 5,
+    "lfc": -0.3004,
+    "baseline_expr": 0.7491
+   },
+   {
+    "gene": "SQSTM1",
+    "direction": "up",
+    "rank": 10,
+    "lfc": 0.2819,
+    "baseline_expr": 0.7791
    },
    {
     "gene": "PTK2",
     "direction": "down",
-    "rank": 20,
-    "lfc": -0.273,
-    "baseline_expr": 0.9689
-   },
-   {
-    "gene": "SOD2",
-    "direction": "down",
-    "rank": 9,
-    "lfc": -0.269,
-    "baseline_expr": 0.7936
-   },
-   {
-    "gene": "AKT3",
-    "direction": "down",
-    "rank": 17,
-    "lfc": -0.2642,
-    "baseline_expr": 0.7167
-   },
-   {
-    "gene": "GBE1",
-    "direction": "down",
-    "rank": 16,
-    "lfc": -0.264,
-    "baseline_expr": 0.8372
-   },
-   {
-    "gene": "HSPA8",
-    "direction": "up",
-    "rank": 33,
-    "lfc": 0.2638,
-    "baseline_expr": 0.4049
-   },
-   {
-    "gene": "AREG",
-    "direction": "up",
-    "rank": 5,
-    "lfc": 0.2553,
-    "baseline_expr": 0.3284
-   },
-   {
-    "gene": "ARL6IP1",
-    "direction": "up",
-    "rank": 8,
-    "lfc": 0.2549,
-    "baseline_expr": 0.6297
-   },
-   {
-    "gene": "SPTBN1",
-    "direction": "down",
-    "rank": 10,
-    "lfc": -0.2544,
-    "baseline_expr": 1.1205
-   },
-   {
-    "gene": "MT-ATP6",
-    "direction": "down",
-    "rank": 65,
-    "lfc": -0.2531,
-    "baseline_expr": 0.5237
-   },
-   {
-    "gene": "CD44",
-    "direction": "down",
-    "rank": 15,
-    "lfc": -0.2524,
-    "baseline_expr": 0.5416
-   },
-   {
-    "gene": "H3-3B",
-    "direction": "up",
-    "rank": 1,
-    "lfc": 0.2505,
-    "baseline_expr": 0.5717
-   },
-   {
-    "gene": "CBLB",
-    "direction": "down",
-    "rank": 19,
-    "lfc": -0.2491,
-    "baseline_expr": 0.6427
-   },
-   {
-    "gene": "SAT1",
-    "direction": "up",
-    "rank": 7,
-    "lfc": 0.2453,
-    "baseline_expr": 0.9116
-   },
-   {
-    "gene": "NRIP1",
-    "direction": "down",
-    "rank": 12,
-    "lfc": -0.2449,
-    "baseline_expr": 0.4781
-   },
-   {
-    "gene": "RPL35",
-    "direction": "up",
-    "rank": 11,
-    "lfc": 0.2447,
-    "baseline_expr": 0.5095
-   },
-   {
-    "gene": "JPT1",
-    "direction": "up",
-    "rank": 4,
-    "lfc": 0.2433,
-    "baseline_expr": 0.3163
-   },
-   {
-    "gene": "H1-0",
-    "direction": "up",
-    "rank": 0,
-    "lfc": 0.2431,
-    "baseline_expr": 0.3842
-   },
-   {
-    "gene": "DHRS2",
-    "direction": "up",
-    "rank": 3,
-    "lfc": 0.2422,
-    "baseline_expr": 0.2422
-   },
-   {
-    "gene": "TRPM7",
-    "direction": "down",
     "rank": 18,
-    "lfc": -0.2409,
-    "baseline_expr": 0.768
+    "lfc": -0.2799,
+    "baseline_expr": 0.962
    },
    {
     "gene": "BIRC6",
     "direction": "down",
-    "rank": 31,
-    "lfc": -0.2363,
-    "baseline_expr": 0.8898
+    "rank": 19,
+    "lfc": -0.2777,
+    "baseline_expr": 0.8484
    },
    {
-    "gene": "RRM2",
+    "gene": "SPTBN1",
+    "direction": "down",
+    "rank": 6,
+    "lfc": -0.2762,
+    "baseline_expr": 1.0988
+   },
+   {
+    "gene": "ARL6IP1",
+    "direction": "up",
+    "rank": 4,
+    "lfc": 0.2709,
+    "baseline_expr": 0.6456
+   },
+   {
+    "gene": "GBE1",
+    "direction": "down",
+    "rank": 14,
+    "lfc": -0.2707,
+    "baseline_expr": 0.8305
+   },
+   {
+    "gene": "AKT3",
+    "direction": "down",
+    "rank": 16,
+    "lfc": -0.2674,
+    "baseline_expr": 0.7135
+   },
+   {
+    "gene": "AREG",
+    "direction": "up",
+    "rank": 3,
+    "lfc": 0.2634,
+    "baseline_expr": 0.3364
+   },
+   {
+    "gene": "FMNL2",
+    "direction": "down",
+    "rank": 15,
+    "lfc": -0.2608,
+    "baseline_expr": 0.8653
+   },
+   {
+    "gene": "SOD2",
+    "direction": "down",
+    "rank": 12,
+    "lfc": -0.2581,
+    "baseline_expr": 0.8046
+   },
+   {
+    "gene": "MKI67",
     "direction": "up",
     "rank": 6,
-    "lfc": 0.2328,
-    "baseline_expr": 0.27
+    "lfc": 0.2547,
+    "baseline_expr": 0.4595
    },
    {
-    "gene": "ERO1A",
-    "direction": "down",
-    "rank": 28,
-    "lfc": -0.2319,
-    "baseline_expr": 0.5791
-   },
-   {
-    "gene": "CALR",
+    "gene": "H3-3B",
     "direction": "up",
-    "rank": 19,
-    "lfc": 0.2314,
-    "baseline_expr": 0.4362
+    "rank": 0,
+    "lfc": 0.2544,
+    "baseline_expr": 0.5756
    },
    {
-    "gene": "KANSL1",
+    "gene": "SPAG9",
+    "direction": "up",
+    "rank": 23,
+    "lfc": 0.2478,
+    "baseline_expr": 1.4788
+   },
+   {
+    "gene": "CBLB",
     "direction": "down",
-    "rank": 26,
-    "lfc": -0.2311,
-    "baseline_expr": 0.805
+    "rank": 20,
+    "lfc": -0.2459,
+    "baseline_expr": 0.6459
+   },
+   {
+    "gene": "TOP2A",
+    "direction": "up",
+    "rank": 11,
+    "lfc": 0.2441,
+    "baseline_expr": 0.5925
+   },
+   {
+    "gene": "SPTAN1",
+    "direction": "up",
+    "rank": 16,
+    "lfc": 0.2413,
+    "baseline_expr": 0.3824
+   },
+   {
+    "gene": "H1-0",
+    "direction": "up",
+    "rank": 1,
+    "lfc": 0.2392,
+    "baseline_expr": 0.3803
+   },
+   {
+    "gene": "ALDOA",
+    "direction": "up",
+    "rank": 7,
+    "lfc": 0.2371,
+    "baseline_expr": 0.7343
+   },
+   {
+    "gene": "PLEC",
+    "direction": "up",
+    "rank": 30,
+    "lfc": 0.2352,
+    "baseline_expr": 0.5565
+   },
+   {
+    "gene": "STRN3",
+    "direction": "down",
+    "rank": 22,
+    "lfc": -0.2337,
+    "baseline_expr": 0.5603
+   },
+   {
+    "gene": "TRPM7",
+    "direction": "down",
+    "rank": 21,
+    "lfc": -0.2309,
+    "baseline_expr": 0.778
+   },
+   {
+    "gene": "RAB1A",
+    "direction": "down",
+    "rank": 30,
+    "lfc": -0.2309,
+    "baseline_expr": 0.8053
+   },
+   {
+    "gene": "NRIP1",
+    "direction": "down",
+    "rank": 17,
+    "lfc": -0.2302,
+    "baseline_expr": 0.4928
+   },
+   {
+    "gene": "HYCC1",
+    "direction": "up",
+    "rank": 8,
+    "lfc": 0.227,
+    "baseline_expr": 0.3001
+   },
+   {
+    "gene": "HSPA8",
+    "direction": "up",
+    "rank": 53,
+    "lfc": 0.2269,
+    "baseline_expr": 0.368
+   },
+   {
+    "gene": "NPEPPS",
+    "direction": "down",
+    "rank": 24,
+    "lfc": -0.2233,
+    "baseline_expr": 0.5707
    }
   ],
   "total_change": [
    {
     "gene": "SERPINE1",
-    "lfc": -0.4379,
+    "lfc": -0.4434,
     "direction": "down",
     "in_model_output": true
    },
    {
     "gene": "FNDC3B",
-    "lfc": -0.4051,
+    "lfc": -0.4105,
     "direction": "down",
     "in_model_output": true
    },
    {
     "gene": "NDRG1",
-    "lfc": -0.3739,
+    "lfc": -0.3574,
     "direction": "down",
     "in_model_output": true
    },
    {
     "gene": "MDM2",
-    "lfc": -0.3604,
-    "direction": "down",
-    "in_model_output": true
-   },
-   {
-    "gene": "PDE4D",
-    "lfc": -0.356,
-    "direction": "down",
-    "in_model_output": true
-   },
-   {
-    "gene": "CA12",
-    "lfc": -0.3546,
-    "direction": "down",
-    "in_model_output": true
-   },
-   {
-    "gene": "HSP90AA1",
-    "lfc": 0.3398,
-    "direction": "up",
-    "in_model_output": true
-   },
-   {
-    "gene": "IGFBP3",
-    "lfc": -0.3296,
+    "lfc": -0.3498,
     "direction": "down",
     "in_model_output": true
    },
    {
     "gene": "MYH9",
-    "lfc": 0.319,
+    "lfc": 0.3485,
     "direction": "up",
     "in_model_output": true
    },
    {
-    "gene": "PTPRJ",
-    "lfc": -0.3104,
+    "gene": "PDE4D",
+    "lfc": -0.3399,
     "direction": "down",
     "in_model_output": true
    },
    {
-    "gene": "GRB10",
-    "lfc": -0.3066,
+    "gene": "HSP90AA1",
+    "lfc": 0.3281,
+    "direction": "up",
+    "in_model_output": true
+   },
+   {
+    "gene": "PARD3",
+    "lfc": -0.3215,
     "direction": "down",
     "in_model_output": true
    },
    {
     "gene": "SMAD3",
-    "lfc": -0.3057,
+    "lfc": -0.3214,
+    "direction": "down",
+    "in_model_output": true
+   },
+   {
+    "gene": "CA12",
+    "lfc": -0.3176,
+    "direction": "down",
+    "in_model_output": true
+   },
+   {
+    "gene": "GRB10",
+    "lfc": -0.3015,
     "direction": "down",
     "in_model_output": true
    },
    {
     "gene": "USP34",
-    "lfc": -0.2971,
+    "lfc": -0.3005,
     "direction": "down",
     "in_model_output": true
    },
    {
-    "gene": "HSP90AB1",
-    "lfc": 0.2877,
+    "gene": "PTPRJ",
+    "lfc": -0.3004,
+    "direction": "down",
+    "in_model_output": true
+   },
+   {
+    "gene": "SQSTM1",
+    "lfc": 0.2819,
     "direction": "up",
-    "in_model_output": true
-   },
-   {
-    "gene": "ITGB1",
-    "lfc": -0.28,
-    "direction": "down",
-    "in_model_output": true
-   },
-   {
-    "gene": "PARD3",
-    "lfc": -0.2754,
-    "direction": "down",
     "in_model_output": true
    },
    {
     "gene": "PTK2",
-    "lfc": -0.273,
-    "direction": "down",
-    "in_model_output": true
-   },
-   {
-    "gene": "SOD2",
-    "lfc": -0.269,
-    "direction": "down",
-    "in_model_output": true
-   },
-   {
-    "gene": "AKT3",
-    "lfc": -0.2642,
-    "direction": "down",
-    "in_model_output": true
-   },
-   {
-    "gene": "GBE1",
-    "lfc": -0.264,
-    "direction": "down",
-    "in_model_output": true
-   },
-   {
-    "gene": "HSPA8",
-    "lfc": 0.2638,
-    "direction": "up",
-    "in_model_output": true
-   },
-   {
-    "gene": "AREG",
-    "lfc": 0.2553,
-    "direction": "up",
-    "in_model_output": true
-   },
-   {
-    "gene": "ARL6IP1",
-    "lfc": 0.2549,
-    "direction": "up",
-    "in_model_output": true
-   },
-   {
-    "gene": "SPTBN1",
-    "lfc": -0.2544,
-    "direction": "down",
-    "in_model_output": true
-   },
-   {
-    "gene": "MT-ATP6",
-    "lfc": -0.2531,
-    "direction": "down",
-    "in_model_output": true
-   },
-   {
-    "gene": "CD44",
-    "lfc": -0.2524,
-    "direction": "down",
-    "in_model_output": true
-   },
-   {
-    "gene": "H3-3B",
-    "lfc": 0.2505,
-    "direction": "up",
-    "in_model_output": true
-   },
-   {
-    "gene": "CBLB",
-    "lfc": -0.2491,
-    "direction": "down",
-    "in_model_output": true
-   },
-   {
-    "gene": "SAT1",
-    "lfc": 0.2453,
-    "direction": "up",
-    "in_model_output": true
-   },
-   {
-    "gene": "NRIP1",
-    "lfc": -0.2449,
-    "direction": "down",
-    "in_model_output": true
-   },
-   {
-    "gene": "RPL35",
-    "lfc": 0.2447,
-    "direction": "up",
-    "in_model_output": true
-   },
-   {
-    "gene": "JPT1",
-    "lfc": 0.2433,
-    "direction": "up",
-    "in_model_output": true
-   },
-   {
-    "gene": "H1-0",
-    "lfc": 0.2431,
-    "direction": "up",
-    "in_model_output": true
-   },
-   {
-    "gene": "DHRS2",
-    "lfc": 0.2422,
-    "direction": "up",
-    "in_model_output": true
-   },
-   {
-    "gene": "TRPM7",
-    "lfc": -0.2409,
+    "lfc": -0.2799,
     "direction": "down",
     "in_model_output": true
    },
    {
     "gene": "BIRC6",
-    "lfc": -0.2363,
+    "lfc": -0.2777,
     "direction": "down",
     "in_model_output": true
    },
    {
-    "gene": "RRM2",
-    "lfc": 0.2328,
+    "gene": "SPTBN1",
+    "lfc": -0.2762,
+    "direction": "down",
+    "in_model_output": true
+   },
+   {
+    "gene": "ARL6IP1",
+    "lfc": 0.2709,
     "direction": "up",
     "in_model_output": true
    },
    {
-    "gene": "ERO1A",
-    "lfc": -0.2319,
+    "gene": "GBE1",
+    "lfc": -0.2707,
     "direction": "down",
     "in_model_output": true
    },
    {
-    "gene": "CALR",
-    "lfc": 0.2314,
+    "gene": "AKT3",
+    "lfc": -0.2674,
+    "direction": "down",
+    "in_model_output": true
+   },
+   {
+    "gene": "AREG",
+    "lfc": 0.2634,
     "direction": "up",
     "in_model_output": true
    },
    {
-    "gene": "KANSL1",
-    "lfc": -0.2311,
+    "gene": "FMNL2",
+    "lfc": -0.2608,
     "direction": "down",
+    "in_model_output": true
+   },
+   {
+    "gene": "SOD2",
+    "lfc": -0.2581,
+    "direction": "down",
+    "in_model_output": true
+   },
+   {
+    "gene": "MKI67",
+    "lfc": 0.2547,
+    "direction": "up",
+    "in_model_output": true
+   },
+   {
+    "gene": "H3-3B",
+    "lfc": 0.2544,
+    "direction": "up",
+    "in_model_output": true
+   },
+   {
+    "gene": "SPAG9",
+    "lfc": 0.2478,
+    "direction": "up",
+    "in_model_output": true
+   },
+   {
+    "gene": "CBLB",
+    "lfc": -0.2459,
+    "direction": "down",
+    "in_model_output": true
+   },
+   {
+    "gene": "TOP2A",
+    "lfc": 0.2441,
+    "direction": "up",
+    "in_model_output": true
+   },
+   {
+    "gene": "SPTAN1",
+    "lfc": 0.2413,
+    "direction": "up",
+    "in_model_output": true
+   },
+   {
+    "gene": "H1-0",
+    "lfc": 0.2392,
+    "direction": "up",
+    "in_model_output": true
+   },
+   {
+    "gene": "ALDOA",
+    "lfc": 0.2371,
+    "direction": "up",
+    "in_model_output": true
+   },
+   {
+    "gene": "PLEC",
+    "lfc": 0.2352,
+    "direction": "up",
+    "in_model_output": true
+   },
+   {
+    "gene": "STRN3",
+    "lfc": -0.2337,
+    "direction": "down",
+    "in_model_output": true
+   },
+   {
+    "gene": "TRPM7",
+    "lfc": -0.2309,
+    "direction": "down",
+    "in_model_output": true
+   },
+   {
+    "gene": "RAB1A",
+    "lfc": -0.2309,
+    "direction": "down",
+    "in_model_output": true
+   },
+   {
+    "gene": "NRIP1",
+    "lfc": -0.2302,
+    "direction": "down",
+    "in_model_output": true
+   },
+   {
+    "gene": "HYCC1",
+    "lfc": 0.227,
+    "direction": "up",
+    "in_model_output": true
+   },
+   {
+    "gene": "HSPA8",
+    "lfc": 0.2269,
+    "direction": "up",
+    "in_model_output": true
+   },
+   {
+    "gene": "NPEPPS",
+    "lfc": -0.2233,
+    "direction": "down",
+    "in_model_output": true
+   },
+   {
+    "gene": "JPT1",
+    "lfc": 0.2232,
+    "direction": "up",
     "in_model_output": true
    }
   ]
  },
- "raw_output_excerpt": "+H1-0 -MDM2 +H3-3B -SERPINE1 +HSP90AA1 -CA12 +DHRS2 -PTPRJ +JPT1 -SMAD3 +AREG -FNDC3B +RRM2 -GRB10 +SAT1 -NDRG1 +ARL6IP1 -PDE4D +SAA1 -SOD2 +ZSWIM6 -SPTBN1 +RPL35 -IGFBP3 +NOLC1 -NRIP1 +CALM1 -ITGB1 +ALDOA -USP34 +RPS5 -CD44 +CALM2 -GBE1 +HSP90B1 -AKT3 +CLU -TRPM7 +CALR -CBLB +ACTG1 -PTK2 +PRKDC -FA2H +MKI67 -PARD3 +HSPA5 -ITSN2 +TOP2A -MET +MYH9 -SLC41A2 +PABPC1 -KANSL1 +SPTAN1 -RASA2 +TYW1B -ERO1A +FUS -NPEPPS +KRT8 -CHD2 +CENPF -BIRC6 +ACSL3 -STRN3 +HSPA8 -USP9Y +NCAPD2 -RICTOR +CPEB4 -KYNU +CCN1 -HERC4 +SPIDR -LRP1 +CAVIN1 -TFG +CRISPLD2 -USP3 +EGR1 -SLC25A37 +MPRIP -TNIP1 +HSP90AB1 -ANKRD",
+ "raw_output_excerpt": "+H3-3B -SERPINE1 +H1-0 -SMAD3 +DHRS2 -MDM2 +AREG -CA12 +ARL6IP1 -FNDC3B +HSP90AA1 -PTPRJ +MKI67 -SPTBN1 +ALDOA -GRB10 +HYCC1 -PARD3 +JPT1 -CA12 +SQSTM1 -NDRG1 +TOP2A -PDE4D +RRM2 -SOD2 +CALM1 -USP34 +CENPF -GBE1 +CRISPLD2 -FMNL2 +SPTAN1 -AKT3 +MYH9 -NRIP1 +SAT1 -PTK2 +TCN2 -BIRC6 +BAIAP2 -CBLB +ZSWIM6 -TRPM7 +MLEC -STRN3 +SPAG9 -ARHGAP5 +TUFT1 -NPEPPS +COTL1 -UBR5 +CALM2 -USP3 +ZFP90 -NBAS +DHRS2 -ITSN2 +DDX5 -USP9Y +PLEC -RAB1A +TAOK3 -SLC41A2 +HSP90B1 -RBPJ +NCAPD2 -KYNU +RGL1 -TM4SF1 +LMCD1 -ANXA2 +TMPRSS9 -ITGB1 +TYW1B -MET +TFPI2 -DOCK5 +DNAJB1 -HERC4 +IFRD1 -CD44 +ATF3 -ERO1A +CALCOCO2 -",
+ "trace": {
+  "origin": "captured-at-generation",
+  "perturbation": "Drug name: Panobinostat\nDrug SMILES: Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1\nConcentration: 0.5 uM",
+  "cell_id": "95_006_105-lib_1873",
+  "cell_top_genes": "SERPINE1 FNDC3B NDRG1 GAPDH MDM2 MT-ND4 ANXA2 SPTBN1 PDE4D SMAD3 ITGB1 CA12 MYO1E PTK2",
+  "preamble_head": "Examine how the single-cell sample, captured in 'Source:', responds transcriptionally to the per\u2026",
+  "source_head": "SERPINE1 FNDC3B NDRG1 GAPDH MDM2 MT-ND4 ANXA2 SPTBN1 PDE4D SMAD3 ITGB1 CA12 MYO1E PTK2 SPAG9 FTL \u2026",
+  "source_n": 1000,
+  "meanshift_head": "SERPINE1 FNDC3B NDRG1 MDM2 SPTBN1 GAPDH MT-ND4 ANXA2 SMAD3 ITGB1 CA12 PDE4D SPAG9 MYO1E FTL GOLGA4 \u2026",
+  "prompt_chars": 12900,
+  "nonzero_genes": 7723
+ },
  "spread": [
   {
    "cell_id": "95_006_105-lib_1873",
-   "seconds": 34.22,
+   "seconds": 34.0,
    "n_up": 300,
    "n_down": 300,
    "top": [
     {
      "gene": "SERPINE1",
      "direction": "down",
-     "rank": 1,
-     "lfc": -0.4379,
-     "baseline_expr": 1.5791
+     "rank": 0,
+     "lfc": -0.4434,
+     "baseline_expr": 1.5736
     },
     {
      "gene": "FNDC3B",
      "direction": "down",
-     "rank": 5,
-     "lfc": -0.4051,
-     "baseline_expr": 1.3011
+     "rank": 4,
+     "lfc": -0.4105,
+     "baseline_expr": 1.2957
     },
     {
      "gene": "NDRG1",
      "direction": "down",
-     "rank": 7,
-     "lfc": -0.3739,
-     "baseline_expr": 1.1683
+     "rank": 10,
+     "lfc": -0.3574,
+     "baseline_expr": 1.1848
     },
     {
      "gene": "MDM2",
      "direction": "down",
-     "rank": 0,
-     "lfc": -0.3604,
-     "baseline_expr": 1.0973
-    },
-    {
-     "gene": "PDE4D",
-     "direction": "down",
-     "rank": 8,
-     "lfc": -0.356,
-     "baseline_expr": 0.9698
-    },
-    {
-     "gene": "CA12",
-     "direction": "down",
      "rank": 2,
-     "lfc": -0.3546,
-     "baseline_expr": 0.951
-    },
-    {
-     "gene": "HSP90AA1",
-     "direction": "up",
-     "rank": 2,
-     "lfc": 0.3398,
-     "baseline_expr": 0.661
-    },
-    {
-     "gene": "IGFBP3",
-     "direction": "down",
-     "rank": 11,
-     "lfc": -0.3296,
-     "baseline_expr": 0.5466
+     "lfc": -0.3498,
+     "baseline_expr": 1.1078
     },
     {
      "gene": "MYH9",
      "direction": "up",
-     "rank": 25,
-     "lfc": 0.319,
-     "baseline_expr": 0.7445
+     "rank": 17,
+     "lfc": 0.3485,
+     "baseline_expr": 0.774
     },
     {
-     "gene": "PTPRJ",
+     "gene": "PDE4D",
+     "direction": "down",
+     "rank": 11,
+     "lfc": -0.3399,
+     "baseline_expr": 0.986
+    },
+    {
+     "gene": "HSP90AA1",
+     "direction": "up",
+     "rank": 5,
+     "lfc": 0.3281,
+     "baseline_expr": 0.6493
+    },
+    {
+     "gene": "PARD3",
+     "direction": "down",
+     "rank": 8,
+     "lfc": -0.3215,
+     "baseline_expr": 0.728
+    },
+    {
+     "gene": "SMAD3",
+     "direction": "down",
+     "rank": 1,
+     "lfc": -0.3214,
+     "baseline_expr": 0.9943
+    },
+    {
+     "gene": "CA12",
      "direction": "down",
      "rank": 3,
-     "lfc": -0.3104,
-     "baseline_expr": 0.7391
+     "lfc": -0.3176,
+     "baseline_expr": 0.9879
     }
    ]
   },
   {
    "cell_id": "96_177_108-lib_1873",
-   "seconds": 33.19,
+   "seconds": 33.29,
    "n_up": 300,
    "n_down": 300,
    "top": [
@@ -657,6 +669,13 @@ window.CELLGEMMA_RUN = {
      "baseline_expr": 2.4553
     },
     {
+     "gene": "PHLDB2",
+     "direction": "down",
+     "rank": 1,
+     "lfc": -0.4558,
+     "baseline_expr": 1.6083
+    },
+    {
      "gene": "PDE10A",
      "direction": "down",
      "rank": 2,
@@ -664,11 +683,11 @@ window.CELLGEMMA_RUN = {
      "baseline_expr": 1.5441
     },
     {
-     "gene": "EFNA5",
+     "gene": "IGFBP3",
      "direction": "down",
-     "rank": 4,
-     "lfc": -0.4217,
-     "baseline_expr": 1.3613
+     "rank": 5,
+     "lfc": -0.4334,
+     "baseline_expr": 1.1885
     },
     {
      "gene": "AKAP12",
@@ -678,61 +697,54 @@ window.CELLGEMMA_RUN = {
      "baseline_expr": 1.876
     },
     {
-     "gene": "IGFBP3",
+     "gene": "EFNA5",
      "direction": "down",
      "rank": 8,
-     "lfc": -0.417,
-     "baseline_expr": 1.2049
-    },
-    {
-     "gene": "MYO1E",
-     "direction": "down",
-     "rank": 7,
-     "lfc": -0.405,
-     "baseline_expr": 1.456
-    },
-    {
-     "gene": "PHLDB2",
-     "direction": "down",
-     "rank": 1,
-     "lfc": -0.394,
-     "baseline_expr": 1.6701
-    },
-    {
-     "gene": "PHLDB2",
-     "direction": "down",
-     "rank": 12,
-     "lfc": -0.394,
-     "baseline_expr": 1.6701
-    },
-    {
-     "gene": "KYNU",
-     "direction": "down",
-     "rank": 5,
-     "lfc": -0.3833,
-     "baseline_expr": 1.3791
+     "lfc": -0.3997,
+     "baseline_expr": 1.3833
     },
     {
      "gene": "EHBP1",
      "direction": "down",
-     "rank": 9,
-     "lfc": -0.3661,
-     "baseline_expr": 1.054
+     "rank": 11,
+     "lfc": -0.3552,
+     "baseline_expr": 1.0649
+    },
+    {
+     "gene": "IGFBP4",
+     "direction": "down",
+     "rank": 7,
+     "lfc": -0.3488,
+     "baseline_expr": 1.0214
+    },
+    {
+     "gene": "DOCK5",
+     "direction": "down",
+     "rank": 6,
+     "lfc": -0.3482,
+     "baseline_expr": 1.1006
+    },
+    {
+     "gene": "CYP24A1",
+     "direction": "down",
+     "rank": 4,
+     "lfc": -0.3378,
+     "baseline_expr": 1.0013
     }
    ]
   },
   {
    "cell_id": "96_165_083-lib_1882",
-   "seconds": 33.25,
+   "seconds": 33.12,
    "n_up": 300,
    "n_down": 300,
    "top": [
     {
      "gene": "PDE4D",
      "direction": "down",
-     "rank": 1,
-     "lfc": -0.5004,
-     "baseline_expr": 1.7659
+     "rank": 2,
+     "lfc": -0.4949,
+     "baseline_expr": 1.7714
     },
     {
      "gene": "FNDC3B",
@@ -742,6 +754,13 @@ window.CELLGEMMA_RUN = {
      "baseline_expr": 1.5005
     },
     {
+     "gene": "EFNA5",
+     "direction": "down",
+     "rank": 1,
+     "lfc": -0.4389,
+     "baseline_expr": 1.3524
+    },
+    {
      "gene": "AKAP12",
      "direction": "down",
      "rank": 0,
@@ -749,11 +768,18 @@ window.CELLGEMMA_RUN = {
      "baseline_expr": 1.8633
     },
     {
-     "gene": "EFNA5",
+     "gene": "NDRG1",
      "direction": "down",
-     "rank": 2,
-     "lfc": -0.4335,
-     "baseline_expr": 1.3578
+     "rank": 8,
+     "lfc": -0.3836,
+     "baseline_expr": 1.292
+    },
+    {
+     "gene": "MYH9",
+     "direction": "up",
+     "rank": 10,
+     "lfc": 0.3741,
+     "baseline_expr": 0.746
     },
     {
      "gene": "IGFBP3",
@@ -772,52 +798,38 @@ window.CELLGEMMA_RUN = {
     {
      "gene": "HSP90AA1",
      "direction": "up",
-     "rank": 0,
-     "lfc": 0.3442,
-     "baseline_expr": 0.5964
+     "rank": 2,
+     "lfc": 0.3366,
+     "baseline_expr": 0.5887
     },
     {
-     "gene": "NDRG1",
-     "direction": "down",
-     "rank": 15,
-     "lfc": -0.3442,
-     "baseline_expr": 1.3314
-    },
-    {
-     "gene": "OSMR",
-     "direction": "down",
-     "rank": 7,
-     "lfc": -0.3419,
-     "baseline_expr": 0.8626
-    },
-    {
-     "gene": "ITGA2",
+     "gene": "GRB10",
      "direction": "down",
      "rank": 5,
-     "lfc": -0.3373,
-     "baseline_expr": 1.0568
+     "lfc": -0.3338,
+     "baseline_expr": 0.8949
     }
    ]
   },
   {
    "cell_id": "96_117_129-lib_1885",
-   "seconds": 34.04,
+   "seconds": 33.8,
    "n_up": 300,
    "n_down": 300,
    "top": [
     {
      "gene": "EFNA5",
      "direction": "down",
-     "rank": 2,
-     "lfc": -0.4778,
-     "baseline_expr": 1.7107
+     "rank": 0,
+     "lfc": -0.4887,
+     "baseline_expr": 1.6999
     },
     {
      "gene": "AKAP12",
      "direction": "down",
-     "rank": 0,
-     "lfc": -0.4521,
-     "baseline_expr": 1.989
+     "rank": 1,
+     "lfc": -0.4466,
+     "baseline_expr": 1.9945
     },
     {
      "gene": "PDE4D",
@@ -827,6 +839,13 @@ window.CELLGEMMA_RUN = {
      "baseline_expr": 1.3444
     },
     {
+     "gene": "FNDC3B",
+     "direction": "down",
+     "rank": 6,
+     "lfc": -0.3955,
+     "baseline_expr": 1.2742
+    },
+    {
      "gene": "THSD4",
      "direction": "down",
      "rank": 3,
@@ -834,52 +853,45 @@ window.CELLGEMMA_RUN = {
      "baseline_expr": 1.0151
     },
     {
-     "gene": "EEF2",
+     "gene": "MYH9",
      "direction": "up",
-     "rank": 5,
-     "lfc": 0.3632,
-     "baseline_expr": 0.7847
+     "rank": 6,
+     "lfc": 0.3919,
+     "baseline_expr": 0.8134
+    },
+    {
+     "gene": "MT-CO3",
+     "direction": "down",
+     "rank": 41,
+     "lfc": -0.3636,
+     "baseline_expr": 0.6886
+    },
+    {
+     "gene": "HSP90AB1",
+     "direction": "up",
+     "rank": 18,
+     "lfc": 0.3607,
+     "baseline_expr": 1.2108
     },
     {
      "gene": "SMAD3",
      "direction": "down",
-     "rank": 1,
-     "lfc": -0.3566,
-     "baseline_expr": 1.2568
+     "rank": 2,
+     "lfc": -0.3512,
+     "baseline_expr": 1.2621
     },
     {
-     "gene": "FNDC3B",
+     "gene": "ANXA2",
      "direction": "down",
      "rank": 13,
-     "lfc": -0.3565,
-     "baseline_expr": 1.3132
-    },
-    {
-     "gene": "MYH9",
-     "direction": "up",
-     "rank": 16,
-     "lfc": 0.3524,
-     "baseline_expr": 0.7739
-    },
-    {
-     "gene": "GRB10",
-     "direction": "down",
-     "rank": 6,
-     "lfc": -0.3447,
-     "baseline_expr": 1.0195
-    },
-    {
-     "gene": "RPS3",
-     "direction": "up",
-     "rank": 8,
-     "lfc": 0.3321,
-     "baseline_expr": 0.5878
+     "lfc": -0.351,
+     "baseline_expr": 1.3825
     }
    ]
   },
   {
    "cell_id": "95_017_054-lib_1878",
-   "seconds": 34.2,
+   "seconds": 34.35,
    "n_up": 300,
    "n_down": 300,
    "top": [
@@ -893,16 +905,16 @@ window.CELLGEMMA_RUN = {
     {
      "gene": "EFNA5",
      "direction": "down",
-     "rank": 2,
-     "lfc": -0.4488,
-     "baseline_expr": 1.4779
+     "rank": 1,
+     "lfc": -0.4543,
+     "baseline_expr": 1.4724
     },
     {
      "gene": "AKAP12",
      "direction": "down",
-     "rank": 3,
-     "lfc": -0.4247,
-     "baseline_expr": 1.9179
+     "rank": 2,
+     "lfc": -0.4302,
+     "baseline_expr": 1.9123
     },
     {
      "gene": "FNDC3B",
@@ -914,37 +926,37 @@ window.CELLGEMMA_RUN = {
     {
      "gene": "PHLDB2",
      "direction": "down",
-     "rank": 1,
-     "lfc": -0.4176,
-     "baseline_expr": 1.3082
+     "rank": 3,
+     "lfc": -0.4068,
+     "baseline_expr": 1.319
     },
     {
      "gene": "PDE10A",
      "direction": "down",
-     "rank": 4,
-     "lfc": -0.3732,
-     "baseline_expr": 1.1167
+     "rank": 6,
+     "lfc": -0.3624,
+     "baseline_expr": 1.1275
+    },
+    {
+     "gene": "IGFBP3",
+     "direction": "down",
+     "rank": 13,
+     "lfc": -0.3466,
+     "baseline_expr": 0.8758
     },
     {
      "gene": "MYH9",
      "direction": "up",
-     "rank": 13,
-     "lfc": 0.3664,
-     "baseline_expr": 0.8303
+     "rank": 18,
+     "lfc": 0.3463,
+     "baseline_expr": 0.8101
     },
     {
      "gene": "EGFR",
      "direction": "down",
-     "rank": 7,
-     "lfc": -0.3538,
-     "baseline_expr": 0.9377
-    },
-    {
-     "gene": "EEF2",
-     "direction": "up",
-     "rank": 8,
-     "lfc": 0.3505,
-     "baseline_expr": 0.7466
+     "rank": 9,
+     "lfc": -0.3432,
+     "baseline_expr": 0.9484
     },
     {
      "gene": "HSP90AA1",
@@ -957,23 +969,23 @@ window.CELLGEMMA_RUN = {
   },
   {
    "cell_id": "96_044_097-lib_1873",
-   "seconds": 35.46,
+   "seconds": 35.03,
    "n_up": 300,
    "n_down": 300,
    "top": [
     {
      "gene": "PDE4D",
      "direction": "down",
-     "rank": 0,
-     "lfc": -0.5708,
-     "baseline_expr": 2.2881
+     "rank": 1,
+     "lfc": -0.5653,
+     "baseline_expr": 2.2937
     },
     {
      "gene": "PHLDB2",
      "direction": "down",
-     "rank": 1,
-     "lfc": -0.4623,
-     "baseline_expr": 1.6616
+     "rank": 0,
+     "lfc": -0.4677,
+     "baseline_expr": 1.6562
     },
     {
      "gene": "PDE10A",
@@ -985,57 +997,57 @@ window.CELLGEMMA_RUN = {
     {
      "gene": "PAPPA",
      "direction": "down",
-     "rank": 5,
-     "lfc": -0.4056,
-     "baseline_expr": 1.3681
-    },
-    {
-     "gene": "KYNU",
-     "direction": "down",
-     "rank": 4,
-     "lfc": -0.4002,
-     "baseline_expr": 1.4635
-    },
-    {
-     "gene": "CYP24A1",
-     "direction": "down",
      "rank": 3,
-     "lfc": -0.3936,
-     "baseline_expr": 1.3801
-    },
-    {
-     "gene": "EHBP1",
-     "direction": "down",
-     "rank": 9,
-     "lfc": -0.3713,
-     "baseline_expr": 1.094
-    },
-    {
-     "gene": "CSGALNACT1",
-     "direction": "down",
-     "rank": 7,
-     "lfc": -0.3507,
-     "baseline_expr": 1.0669
+     "lfc": -0.4165,
+     "baseline_expr": 1.3572
     },
     {
      "gene": "THSD4",
      "direction": "down",
+     "rank": 5,
+     "lfc": -0.3876,
+     "baseline_expr": 1.066
+    },
+    {
+     "gene": "EHBP1",
+     "direction": "down",
+     "rank": 6,
+     "lfc": -0.3875,
+     "baseline_expr": 1.0778
+    },
+    {
+     "gene": "IGFBP4",
+     "direction": "down",
+     "rank": 4,
+     "lfc": -0.3613,
+     "baseline_expr": 0.9801
+    },
+    {
+     "gene": "TNS3",
+     "direction": "down",
+     "rank": 10,
+     "lfc": -0.3459,
+     "baseline_expr": 1.0215
+    },
+    {
+     "gene": "OSMR",
+     "direction": "down",
      "rank": 12,
-     "lfc": -0.3496,
-     "baseline_expr": 1.104
+     "lfc": -0.3413,
+     "baseline_expr": 1.0885
     },
     {
      "gene": "AKAP12",
      "direction": "down",
-     "rank": 6,
-     "lfc": -0.3495,
-     "baseline_expr": 1.4578
+     "rank": 8,
+     "lfc": -0.3384,
+     "baseline_expr": 1.4689
     }
    ]
   },
   {
    "cell_id": "96_179_179-lib_1888",
-   "seconds": 45.56,
+   "seconds": 44.25,
    "n_up": 300,
    "n_down": 300,
    "top": [
@@ -1047,32 +1059,32 @@ window.CELLGEMMA_RUN = {
      "baseline_expr": 2.1012
     },
     {
-     "gene": "FNDC3B",
+     "gene": "PDE10A",
      "direction": "down",
-     "rank": 7,
-     "lfc": -0.4114,
-     "baseline_expr": 1.4494
+     "rank": 2,
+     "lfc": -0.4416,
+     "baseline_expr": 1.5537
     },
     {
      "gene": "THSD4",
      "direction": "down",
-     "rank": 6,
-     "lfc": -0.3977,
-     "baseline_expr": 1.1888
+     "rank": 5,
+     "lfc": -0.4031,
+     "baseline_expr": 1.1833
     },
     {
      "gene": "AKAP12",
      "direction": "down",
-     "rank": 2,
-     "lfc": -0.3888,
-     "baseline_expr": 1.5723
+     "rank": 1,
+     "lfc": -0.3943,
+     "baseline_expr": 1.5668
     },
     {
-     "gene": "RIGI",
+     "gene": "FNDC3B",
      "direction": "down",
-     "rank": 5,
-     "lfc": -0.3817,
-     "baseline_expr": 1.0698
+     "rank": 11,
+     "lfc": -0.389,
+     "baseline_expr": 1.4718
     },
     {
      "gene": "PHLDB2",
@@ -1082,124 +1094,112 @@ window.CELLGEMMA_RUN = {
      "baseline_expr": 1.1069
     },
     {
-     "gene": "RNF213",
+     "gene": "OSMR",
      "direction": "down",
-     "rank": 9,
-     "lfc": -0.3645,
-     "baseline_expr": 1.2092
+     "rank": 6,
+     "lfc": -0.373,
+     "baseline_expr": 1.0491
     },
     {
-     "gene": "PDE10A",
+     "gene": "RIGI",
      "direction": "down",
-     "rank": 1,
-     "lfc": -0.3567,
-     "baseline_expr": 1.6385
+     "rank": 8,
+     "lfc": -0.3656,
+     "baseline_expr": 1.0859
     },
     {
-     "gene": "PDE10A",
+     "gene": "EFNA5",
      "direction": "down",
-     "rank": 17,
-     "lfc": -0.3567,
-     "baseline_expr": 1.6385
-    },
-    {
-     "gene": "NCL",
-     "direction": "up",
      "rank": 10,
-     "lfc": 0.3522,
-     "baseline_expr": 0.6671
+     "lfc": -0.3544,
+     "baseline_expr": 1.1256
+    },
+    {
+     "gene": "KYNU",
+     "direction": "down",
+     "rank": 7,
+     "lfc": -0.3465,
+     "baseline_expr": 1.1881
     }
    ]
   },
   {
    "cell_id": "96_147_141-lib_1872",
-   "seconds": 51.95,
+   "seconds": 57.67,
    "n_up": 300,
    "n_down": 300,
    "top": [
     {
      "gene": "PDE4D",
      "direction": "down",
-     "rank": 1,
-     "lfc": -0.4928,
-     "baseline_expr": 1.7026
+     "rank": 3,
+     "lfc": -0.4818,
+     "baseline_expr": 1.7135
     },
     {
      "gene": "AKAP12",
      "direction": "down",
-     "rank": 4,
-     "lfc": -0.4484,
-     "baseline_expr": 2.1613
+     "rank": 0,
+     "lfc": -0.4707,
+     "baseline_expr": 2.1391
     },
     {
      "gene": "THSD4",
      "direction": "down",
-     "rank": 3,
-     "lfc": -0.4348,
-     "baseline_expr": 1.3344
+     "rank": 2,
+     "lfc": -0.4403,
+     "baseline_expr": 1.329
     },
     {
      "gene": "PDE10A",
      "direction": "down",
-     "rank": 0,
-     "lfc": -0.4306,
-     "baseline_expr": 1.3707
+     "rank": 1,
+     "lfc": -0.4252,
+     "baseline_expr": 1.3761
     },
     {
      "gene": "IGFBP3",
      "direction": "down",
-     "rank": 7,
-     "lfc": -0.391,
-     "baseline_expr": 0.9603
+     "rank": 9,
+     "lfc": -0.3804,
+     "baseline_expr": 0.971
     },
     {
      "gene": "EFNA5",
      "direction": "down",
-     "rank": 9,
-     "lfc": -0.344,
-     "baseline_expr": 0.999
-    },
-    {
-     "gene": "DOCK5",
-     "direction": "down",
      "rank": 5,
-     "lfc": -0.3411,
-     "baseline_expr": 1.002
-    },
-    {
-     "gene": "TFPI",
-     "direction": "down",
-     "rank": 6,
-     "lfc": -0.3392,
-     "baseline_expr": 0.8989
+     "lfc": -0.3654,
+     "baseline_expr": 0.9777
     },
     {
      "gene": "OSMR",
      "direction": "down",
-     "rank": 12,
-     "lfc": -0.3304,
-     "baseline_expr": 1.0043
+     "rank": 11,
+     "lfc": -0.3359,
+     "baseline_expr": 0.9989
     },
     {
-     "gene": "HSP90AA1",
-     "direction": "up",
+     "gene": "DOCK5",
+     "direction": "down",
+     "rank": 6,
+     "lfc": -0.3358,
+     "baseline_expr": 1.0073
+    },
+    {
+     "gene": "EGFR",
+     "direction": "down",
+     "rank": 8,
+     "lfc": -0.333,
+     "baseline_expr": 0.8285
+    },
+    {
+     "gene": "KYNU",
+     "direction": "down",
      "rank": 7,
-     "lfc": 0.3303,
-     "baseline_expr": 0.8794
+     "lfc": -0.33,
+     "baseline_expr": 1.0617
     }
    ]
   }
- ],
- "trace": {
-  "perturbation": "Drug name: Panobinostat\nDrug SMILES: Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1\nConcentration: 0.5 uM",
-  "cell_id": "95_006_105-lib_1873",
-  "cell_top_genes": "SERPINE1 FNDC3B NDRG1 GAPDH MDM2 MT-ND4 ANXA2 SPTBN1 PDE4D SMAD3 ITGB1 CA12 MYO1E PTK2",
-  "preamble_head": "Examine how the single-cell sample, captured in 'Source:', responds transcriptionally to the per\u2026",
-  "source_head": "SERPINE1 FNDC3B NDRG1 GAPDH MDM2 MT-ND4 ANXA2 SPTBN1 PDE4D SMAD3 ITGB1 CA12 MYO1E PTK2 SPAG9 FTL \u2026",
-  "source_n": 1000,
-  "meanshift_head": "SERPINE1 FNDC3B NDRG1 MDM2 SPTBN1 GAPDH MT-ND4 ANXA2 SMAD3 ITGB1 CA12 PDE4D SPAG9 MYO1E FTL GOLGA4 \u2026",
-  "prompt_chars": 12900,
-  "nonzero_genes": 7723,
-  "origin": "rebuilt-from-published-inputs (verified identical to capture)"
- }
+ ]
 };
