@@ -42,6 +42,39 @@ def machine() -> dict:
     }
 
 
+def _trace(p: "cg.Prediction", _unused=None) -> dict:
+    """Pull the workbench's step-by-step trace out of the prompt that was sent.
+
+    Everything here is sliced from `p.prompt`, which `predict()` captured on the way
+    into the model. Nothing is recomputed, so a reader can check the displayed trace
+    against the recorded prompt and raw output and find them consistent.
+    """
+    prompt = p.prompt
+    if not prompt:
+        raise ValueError(
+            "Prediction carries no prompt. A trace must come from the prompt that was "
+            "sent, not one rebuilt afterwards."
+        )
+    src = prompt.split("Source: ", 1)[1].split("\n", 1)[0]
+    mean = prompt.split("Mean Global prediction: ", 1)[1].split("\n", 1)[0]
+    preamble = prompt.split("\n\n", 1)[0]
+    return {
+        # How this trace was obtained, so the workbench can say so rather than imply it.
+        "origin": "captured-at-generation",
+        "perturbation": p.perturbation,
+        "cell_id": p.cell_id,
+        "cell_top_genes": " ".join(src.split()[:14]),
+        "preamble_head": preamble[:96] + "…",
+        "source_head": " ".join(src.split()[:16]) + " …",
+        "source_n": len(src.split()),
+        "meanshift_head": " ".join(mean.split()[:16]) + " …",
+        "prompt_chars": len(prompt),
+        # Genes detected in the *control* cell — the starting state, not the prediction.
+        # predicted_lfc is predicted_expr - ctrl_expr, so the control recovers exactly.
+        "nonzero_genes": int(((p.predicted_expr - p.predicted_lfc) > 0).sum()),
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True, help="path to the converted MLX model")
@@ -107,6 +140,10 @@ def main() -> None:
         },
         "first_run": first.to_dict(),
         "raw_output_excerpt": first.raw_output[:600],
+        # The trace the workbench shows. Every field is lifted from the prompt that was
+        # actually sent and the output that actually came back, so the display is a
+        # recording of this run rather than a reconstruction of it.
+        "trace": _trace(first, runs[0]),
         # Precision, not accuracy: how much the call varies across real cells.
         "spread": [
             {

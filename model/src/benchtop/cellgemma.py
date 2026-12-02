@@ -220,6 +220,7 @@ class Prediction:
     cell_line: str
     cell_id: str
     perturbation: str
+    prompt: str
     raw_output: str
     genes: list[str]
     predicted_expr: np.ndarray
@@ -329,6 +330,9 @@ def predict(
         cell_line=DATASETS[dataset]["cell_line"],
         cell_id=controls_all()[dataset]["cells"][cell_idx]["cell_id"],
         perturbation=perturbation_text,
+        # Captured as sent, not rebuilt afterwards: a trace of the run should be a
+        # recording, not a reconstruction, even where the reconstruction is exact.
+        prompt=prompt,
         raw_output=text,
         genes=genes,
         predicted_expr=predicted_expr,

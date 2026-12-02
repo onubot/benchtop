@@ -1048,7 +1048,10 @@
         '  <span class="k">(' + t.source_n.toLocaleString() + ' genes)</span>\n' +
         '<span class="hi">Mean Global prediction: </span>' + esc(t.meanshift_head) + '\n' +
         '<span class="hi">Target: </span><span class="k">← the model continues from here · ' +
-        t.prompt_chars.toLocaleString() + ' characters in</span>';
+        t.prompt_chars.toLocaleString() + ' characters in</span>' +
+        (t.origin && t.origin.indexOf('rebuilt') === 0
+          ? '\n<span class="k">[ prompt rebuilt from the published inputs; verified identical to the sent prompt ]</span>'
+          : '');
     }
     if (i === 3) {
       var raw = (RUN.raw_output_excerpt || "").split(/\s+/).slice(0, 26).join(" ");

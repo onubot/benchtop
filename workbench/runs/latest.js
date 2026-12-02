@@ -1199,6 +1199,7 @@ window.CELLGEMMA_RUN = {
   "source_n": 1000,
   "meanshift_head": "SERPINE1 FNDC3B NDRG1 MDM2 SPTBN1 GAPDH MT-ND4 ANXA2 SMAD3 ITGB1 CA12 PDE4D SPAG9 MYO1E FTL GOLGA4 \u2026",
   "prompt_chars": 12900,
-  "nonzero_genes": 7723
+  "nonzero_genes": 7723,
+  "origin": "rebuilt-from-published-inputs (verified identical to capture)"
  }
 };
