@@ -19,6 +19,17 @@ nothing you put in leaves the building.
 Today it runs one model, [CellGemma](https://huggingface.co/google/cellgemma-e4b),
 released by Google DeepMind in December 2026 under an open licence.
 
+## Where this is in its life
+
+**Early, and currently used mainly by the people building it.** The repository is public
+from the start because the reasoning is worth reading and because being wrong in the open
+is the point — not because this is finished or because we are seeking users yet.
+
+What that means in practice: issues are welcome and will be read, but there is no support
+commitment and no release schedule. Interfaces will change without ceremony. When it is
+good enough to recommend to a researcher with a straight face, we will say so plainly and
+start telling people about it.
+
 ## Who this is for
 
 **If you are a researcher or clinician** — this is a tool you can use without writing

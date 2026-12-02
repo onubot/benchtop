@@ -1189,5 +1189,16 @@ window.CELLGEMMA_RUN = {
     }
    ]
   }
- ]
+ ],
+ "trace": {
+  "perturbation": "Drug name: Panobinostat\nDrug SMILES: Cc1[nH]c2ccccc2c1CCNCc1ccc(/C=C/C(=O)NO)cc1\nConcentration: 0.5 uM",
+  "cell_id": "95_006_105-lib_1873",
+  "cell_top_genes": "SERPINE1 FNDC3B NDRG1 GAPDH MDM2 MT-ND4 ANXA2 SPTBN1 PDE4D SMAD3 ITGB1 CA12 MYO1E PTK2",
+  "preamble_head": "Examine how the single-cell sample, captured in 'Source:', responds transcriptionally to the per\u2026",
+  "source_head": "SERPINE1 FNDC3B NDRG1 GAPDH MDM2 MT-ND4 ANXA2 SPTBN1 PDE4D SMAD3 ITGB1 CA12 MYO1E PTK2 SPAG9 FTL \u2026",
+  "source_n": 1000,
+  "meanshift_head": "SERPINE1 FNDC3B NDRG1 MDM2 SPTBN1 GAPDH MT-ND4 ANXA2 SMAD3 ITGB1 CA12 PDE4D SPAG9 MYO1E FTL GOLGA4 \u2026",
+  "prompt_chars": 12900,
+  "nonzero_genes": 7723
+ }
 };

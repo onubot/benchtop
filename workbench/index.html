@@ -170,6 +170,20 @@
   .step.on .sw-why,.step.done .sw-why { opacity:1; max-height:96px; margin-top:8px; padding-left:11px; }
   .step.on .sw-why { border-left-color:var(--accent); }
   .sv { font:600 12.6px/1 var(--mono); color:var(--accent); font-variant-numeric:tabular-nums; margin-top:3px; }
+  /* the trace: the actual artefact each step produces, not a description of it */
+  .peek {
+    margin-top:0; opacity:0; max-height:0; overflow:hidden;
+    transition:opacity .3s, max-height .35s, margin-top .3s;
+    font:400 11.8px/1.65 var(--mono); color:var(--ink-2);
+    background:var(--bg); border:1px solid var(--edge); border-radius:3px;
+    padding:0 11px; white-space:pre-wrap; word-break:break-word;
+  }
+  .step.on .peek, .step.done .peek { opacity:1; max-height:150px; margin-top:9px; padding:9px 11px; }
+  .peek .k { color:var(--muted); }
+  .peek .hi { color:var(--accent); }
+  .peek .up { color:var(--up); }
+  .peek .dn { color:var(--down); }
+  @media (prefers-reduced-motion:reduce){ .peek { transition:none; } }
   .step.done .sv { color:var(--ink-2); }
   .spin { width:10px; height:10px; border:2px solid var(--axis); border-top-color:var(--accent);
           border-radius:50%; animation:sp .7s linear infinite; }
@@ -1010,6 +1024,56 @@
          "gene moved, and in which direction.",
       v: function () { return RUN ? (RUN.first_run.n_up + RUN.first_run.n_down).toLocaleString() + " genes called" : "—"; } }
   ];
+  // What each step actually produced. Real strings from the recorded run — this is the
+  // machinery itself, not a description of it.
+  function trace(i) {
+    if (!RUN) return null;
+    var t = RUN.trace, fr = RUN.first_run;
+    var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
+    if (i === 0) {
+      if (!t) return null;
+      return esc(t.perturbation);
+    }
+    if (i === 1) {
+      if (!t) return null;
+      return '<span class="k">cell </span>' + esc(t.cell_id) +
+        '  <span class="k">· ' + t.nonzero_genes.toLocaleString() + ' of ' +
+        fr.n_genes_measured.toLocaleString() + ' genes detected</span>\n' +
+        '<span class="k">busiest: </span>' + esc(t.cell_top_genes) + ' <span class="k">…</span>';
+    }
+    if (i === 2) {
+      if (!t) return null;
+      return '<span class="k">' + esc(t.preamble_head) + '</span>\n\n' +
+        '<span class="hi">Source: </span>' + esc(t.source_head) +
+        '  <span class="k">(' + t.source_n.toLocaleString() + ' genes)</span>\n' +
+        '<span class="hi">Mean Global prediction: </span>' + esc(t.meanshift_head) + '\n' +
+        '<span class="hi">Target: </span><span class="k">← the model continues from here · ' +
+        t.prompt_chars.toLocaleString() + ' characters in</span>';
+    }
+    if (i === 3) {
+      var raw = (RUN.raw_output_excerpt || "").split(/\s+/).slice(0, 26).join(" ");
+      if (!raw) return null;
+      return '<span class="k">model output, first tokens:</span>\n' +
+        esc(raw).replace(/\+([A-Z0-9-]+)/g, '<span class="up">+$1</span>')
+                .replace(/(^|\s)-([A-Z0-9-]+)/g, '$1<span class="dn">-$2</span>') +
+        ' <span class="k">…</span>';
+    }
+    if (i === 4) {
+      var rows = (fr.model_called || []).slice(0, 3);
+      if (!rows.length) return null;
+      return '<span class="k">gene      rank  direction   log-fold change</span>\n' +
+        rows.map(function (r) {
+          var c = r.direction === "up" ? "up" : "dn";
+          return esc((r.gene + "        ").slice(0, 10)) +
+            ("#" + (r.rank + 1) + "     ").slice(0, 6) +
+            '<span class="' + c + '">' + (r.direction === "up" ? "rises " : "falls ") + '</span>' +
+            '     ' + (r.lfc > 0 ? "+" : "") + r.lfc.toFixed(4);
+        }).join("\n") +
+        '\n<span class="k">… ' + (fr.n_up + fr.n_down).toLocaleString() + ' genes in total</span>';
+    }
+    return null;
+  }
+
   var stepNodes = STEPS.map(function (s, i) {
     var n = el("div", "step"),
         num = el("div", "snum", String(i + 1).padStart(2, "0")),
@@ -1017,6 +1081,9 @@
     mid.appendChild(el("div", "st", s.t));
     mid.appendChild(el("div", "sd", s.d));
     mid.appendChild(el("div", "sw-why", s.w));
+    var pk = trace(i);
+    var peek = null;
+    if (pk) { peek = el("div", "peek"); peek.innerHTML = pk; mid.appendChild(peek); }
     n.appendChild(num); n.appendChild(mid); n.appendChild(val);
     $("steps").appendChild(n);
     return { node: n, num: num, val: val, spec: s, i: i };

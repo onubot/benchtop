@@ -60,8 +60,8 @@ genuinely valuable contribution.
 
 ---
 
-### D3a · Swift sidecar for inference
-**2026-12-02**
+### D3a · ~~Swift sidecar for inference~~ — **reverted, superseded by D3b**
+**2026-12-02, reverted the same day**
 
 Inference runs in a Swift process built on MLX Swift, supervised by the application.
 Python remains the reference implementation and the research path.
@@ -87,6 +87,46 @@ between Swift and Python, this decision has failed and should be reversed.
 or the Swift implementation stalling while the Python one moves. Both are measurable: the
 decoder equivalence test already in CI is the template — any second implementation must
 pass the same check against the same inputs.
+
+**Why it was reverted, hours later.** Scoping it properly
+([`docs/swift-port-scope.md`](docs/swift-port-scope.md)) found the architecture already
+implemented in `mlx-swift-lm`, which cut the estimate from a quarter to about two weeks.
+That made Swift affordable. It did not make it urgent — and two weeks spent before a
+single person outside this machine has installed anything is optimising a problem we do
+not yet have.
+
+---
+
+### D3b · Python sidecar now; Swift is a known upgrade with named triggers
+**2026-12-02**
+
+Inference runs in Python, supervised by the application. The Swift port stays scoped and
+unstarted.
+
+**Why.** It works today, with no port work and no tokenizer risk. The costs are real and
+accepted: a bundled Python runtime puts the installer somewhere around 350–450 MB, and
+signing and notarising Python's native extensions on macOS is recurring unpleasantness
+rather than a one-time cost.
+
+Those are the right costs to carry during a phase where the people using this are its
+authors.
+
+**What would trigger the switch — any one of these:**
+- Someone reports the installer size as a reason not to install it.
+- Code signing or notarisation breaks a release, twice.
+- A researcher cannot get it running because of the Python environment.
+- We commit to shipping a desktop application on a schedule.
+
+**What makes the switch cheap when it comes.** The scope document records the finding
+that matters: `mlx-swift-lm` already implements this architecture, tested and MIT
+licensed, registered under the exact model type our config declares. That will still be
+true later. The one real risk — reproducing the gene-symbol tokenizer exactly — is one
+day's work to test, and nothing else should start until it passes.
+
+**Coupled decision, not to be made separately.** If we do go Swift, reconsider Tauri at
+the same time. Rust plus Swift plus JavaScript is three languages for an Apple-only
+application; a native SwiftUI app would be one, at the cost of the HTML workbench and the
+cross-platform path for the interface. Those two choices belong in the same conversation.
 
 ---
 
