@@ -299,10 +299,10 @@
       <span class="ui">02 · perturbation</span>
       <div class="fld-b"><div id="perts"></div></div>
     </div>
-    <div class="tip" style="margin:0 0 10px;font-size:12px"><span class="lab">note</span><span>
-      Only <b>A549</b> has a recorded run on this page. <b>K562</b> is a real shipped decoder
-      and the same machinery applies, but nothing has been run against it yet, so there is
-      nothing honest to show.
+    <div class="tip" style="margin:0 0 10px;font-size:12px"><span class="lab">try</span><span>
+      Both lines have a recorded run. <b>K562</b> is the same machinery asked a different
+      question — a gene switched off rather than a drug applied — and the answer is visibly
+      less consistent across cells. Compare them on the Precision tab.
     </span></div>
     <button class="runbtn" id="run" type="button">Execute</button>
     <p class="railnote" id="runnote">Replays the recorded run of this configuration.</p>
@@ -1020,14 +1020,21 @@
   </div>
 </div>
 
-<script src="runs/latest.js" onerror="window.CELLGEMMA_RUN=null"></script>
+<!-- One file per recorded run, each keyed by its dataset. Loaded as scripts rather than
+     with fetch(), so the page also opens from file:// with no web server. -->
+<script src="runs/panobinostat.js"></script>
+<script src="runs/myc-knockdown.js"></script>
 <script>
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   function el(t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }
 
-  var RUN = window.CELLGEMMA_RUN || null;
+  // Every recorded run on disk, keyed by the cell line it was run against. The rail
+  // selects among these; a selection with no recorded run shows nothing rather than
+  // borrowing another cell line's numbers.
+  var RUNS = window.CELLGEMMA_RUNS || {};
+  var RUN = null;
 
   /* ---------- theme ---------- */
   function setTheme(t) {
@@ -1160,22 +1167,20 @@
         o.setAttribute("aria-pressed", String(o === b));
       });
       renderPerts();
-      recordedGuard();
+      applyRun();
     });
   });
 
-  /* Execute must not replay A549 data under a K562 heading. Only configurations with a
-     recorded run on disk can be executed; everything else says so plainly. */
+  /* Execute must never replay one cell line's data under another's heading. Only a
+     selection with a recorded run on disk can be executed; the rest says so plainly. */
   function recordedGuard() {
-    var has = dataset === "tahoe";
     var btn = $("run");
     if (!btn) return;
-    btn.disabled = !has;
-    $("runnote").textContent = has
+    btn.disabled = !RUN;
+    $("runnote").textContent = RUN
       ? "Replays the recorded run of this configuration."
       : "No recorded run for this cell line. Nothing to replay.";
   }
-  recordedGuard();
 
   /* ---------- benchmark ---------- */
   [{ label: "A549 lung · compound never seen in training", a: 0.56, b: 0.26 },
@@ -1197,8 +1202,15 @@
 
   /* ---------- pipeline ---------- */
   var STEPS = [
-    { t: "Read the request", d: "Resolve cell line, compound and concentration.",
-      w: "A blood-cancer drug aimed at lung cancer cells — the repurposing question.",
+    // `w` may be a function of the run: a line of narrative that holds for one case and
+    // not another is the same error as a figure without a source.
+    { t: "Read the request", d: "Resolve cell line, compound or genetic change.",
+      w: function () {
+        return dataset === "k562"
+          ? "A gene switched off rather than a drug applied — the same machinery asked a " +
+            "different kind of question."
+          : "A blood-cancer drug aimed at lung cancer cells — the repurposing question.";
+      },
       v: function () { return RUN ? RUN.case.cell_line + " · " + RUN.case.label : "—"; } },
     { t: "Load control cells", d: "Published single-cell measurements, used as released.",
       w: "Real untreated cells, measured gene by gene. This is the starting state the " +
@@ -1206,7 +1218,7 @@
       v: function () { return RUN ? RUN.first_run.n_genes_measured.toLocaleString() + " genes" : "—"; } },
     { t: "Build the prompt", d: "Rank expressed genes, compute the mean-shift baseline.",
       w: "The cell is written out as a ranked list of its busiest genes, alongside the response " +
-         "a typical drug would produce — so the model only predicts the difference.",
+         "a typical perturbation would produce — so the model only predicts the difference.",
       v: function () { return "top 1,000 ranked"; } },
     { t: "Run CellGemma locally", d: "Four billion parameters through MLX on Apple silicon.",
       w: "No network call, no cloud account, no per-query fee. This step on rented GPUs is what " +
@@ -1276,14 +1288,47 @@
         mid = el("div"), val = el("div", "sv", "—");
     mid.appendChild(el("div", "st", s.t));
     mid.appendChild(el("div", "sd", s.d));
-    mid.appendChild(el("div", "sw-why", s.w));
-    var pk = trace(i);
-    var peek = null;
-    if (pk) { peek = el("div", "peek"); peek.innerHTML = pk; mid.appendChild(peek); }
+    var why = el("div", "sw-why");
+    mid.appendChild(why);
+    var peek = el("div", "peek");
+    mid.appendChild(peek);
     n.appendChild(num); n.appendChild(mid); n.appendChild(val);
     $("steps").appendChild(n);
-    return { node: n, num: num, val: val, spec: s, i: i };
+    return { node: n, num: num, val: val, why: why, peek: peek, spec: s, i: i };
   });
+
+  /* Point the whole Run view at one recorded run, or at none. Called at boot and on
+     every cell-line change, so what is on screen always belongs to the selection. */
+  function applyRun() {
+    RUN = RUNS[dataset] || null;
+    renderProv();
+    $("run-extra").textContent = "";
+    $("result").hidden = true;
+    stepNodes.forEach(function (s) {
+      s.node.className = "step";
+      s.num.textContent = String(s.i + 1).padStart(2, "0");
+      s.val.textContent = RUN ? s.spec.v() : "—";
+      s.why.textContent = typeof s.spec.w === "function" ? s.spec.w() : s.spec.w;
+      var pk = trace(s.i);
+      s.peek.innerHTML = pk || "";
+      s.peek.hidden = !pk;
+    });
+    $("t-state").textContent = RUN ? "ready" : "no recorded run";
+    $("b-model").textContent = RUN ? "cellgemma-e4b " + RUN.model.quantization : "not loaded";
+    $("b-dev").textContent = RUN
+      ? (RUN.machine.chip || "local") + (RUN.machine.memory_gb ? " / " + RUN.machine.memory_gb + "GB" : "")
+      : "—";
+    $("b-lat").textContent = RUN ? RUN.timing.median_seconds + " s / cell" : "—";
+    $("b-run").textContent = RUN ? "run recorded " + RUN.generated_at : "no run recorded";
+    if (RUN && RUN.model.quantization_caveat) {
+      var b = el("div", "banner");
+      b.style.marginBottom = "14px";
+      b.appendChild(el("b", null, "Quantization note. "));
+      b.appendChild(document.createTextNode(RUN.model.quantization_caveat));
+      $("run-extra").appendChild(b);
+    }
+    recordedGuard();
+  }
 
   /* ---------- inspector ---------- */
   function inspect(r) {
@@ -1453,24 +1498,15 @@
   $("run").addEventListener("click", play);
 
   /* ---------- boot ---------- */
-  renderProv();
-  if (!RUN) {
+  // No runs at all is a different situation from no run for this selection: the first
+  // means the model has never been fetched, and the page says how to do that instead.
+  if (!Object.keys(RUNS).length) {
+    renderProv();
     showEmpty();
     $("b-model").textContent = "not loaded";
     $("b-dev").textContent = "—";
   } else {
-    $("b-model").textContent = "cellgemma-e4b " + RUN.model.quantization;
-    $("b-dev").textContent = (RUN.machine.chip || "local") + (RUN.machine.memory_gb ? " / " + RUN.machine.memory_gb + "GB" : "");
-    $("b-lat").textContent = RUN.timing.median_seconds + " s / cell";
-    $("b-run").textContent = "run recorded " + RUN.generated_at;
-    stepNodes.forEach(function (s) { s.val.textContent = s.spec.v(); });
-    if (RUN.model.quantization_caveat) {
-      var b = el("div", "banner");
-      b.style.marginBottom = "14px";
-      b.appendChild(el("b", null, "Quantization note. "));
-      b.appendChild(document.createTextNode(RUN.model.quantization_caveat));
-      $("run-extra").appendChild(b);
-    }
+    applyRun();
   }
   go(0);
 })();

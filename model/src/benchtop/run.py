@@ -160,12 +160,21 @@ def main() -> None:
     out = Path(args.out or f"demo/runs/{args.example}.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, indent=2))
-    # Also write a JS form so the demo page works from file:// with no web server —
-    # fetch() of a local JSON file is blocked there, a <script> tag is not.
-    latest = out.parent / "latest.js"
-    latest.write_text("window.CELLGEMMA_RUN = " + json.dumps(payload, indent=2) + ";\n")
+    # Also write a JS form so the workbench works from file:// with no web server —
+    # fetch() of a local JSON file is blocked there, a script tag is not.
+    #
+    # Keyed by dataset rather than written to one shared file: the workbench offers more
+    # than one cell line, and a single `latest.js` meant the second run silently replaced
+    # the first, so the interface showed one cell line's data under another's heading.
+    js = out.parent / (out.stem + ".js")
+    js.write_text(
+        "window.CELLGEMMA_RUNS = window.CELLGEMMA_RUNS || {};\n"
+        f"window.CELLGEMMA_RUNS[{json.dumps(dataset)}] = "
+        + json.dumps(payload, indent=2)
+        + ";\n"
+    )
     print(f"\nwrote {out}  ({out.stat().st_size / 1024:.0f} KB)")
-    print(f"wrote {latest} (so demo/index.html opens without a server)")
+    print(f"wrote {js} (so the workbench opens without a server)")
     print(f"median {payload['timing']['median_seconds']}s per cell on {machine()['chip']}")
 
 
