@@ -299,9 +299,10 @@
       <span class="ui">02 · perturbation</span>
       <div class="fld-b"><div id="perts"></div></div>
     </div>
-    <div class="tip" style="margin:0 0 10px;font-size:12px"><span class="lab">try</span><span>
-      Switch the cell line to <b>K562</b> for the same pipeline on leukaemia cells with a
-      genetic knockdown instead of a drug — a different question, identical machinery.
+    <div class="tip" style="margin:0 0 10px;font-size:12px"><span class="lab">note</span><span>
+      Only <b>A549</b> has a recorded run on this page. <b>K562</b> is a real shipped decoder
+      and the same machinery applies, but nothing has been run against it yet, so there is
+      nothing honest to show.
     </span></div>
     <button class="runbtn" id="run" type="button">Execute</button>
     <p class="railnote" id="runnote">Replays the recorded run of this configuration.</p>
@@ -1159,8 +1160,22 @@
         o.setAttribute("aria-pressed", String(o === b));
       });
       renderPerts();
+      recordedGuard();
     });
   });
+
+  /* Execute must not replay A549 data under a K562 heading. Only configurations with a
+     recorded run on disk can be executed; everything else says so plainly. */
+  function recordedGuard() {
+    var has = dataset === "tahoe";
+    var btn = $("run");
+    if (!btn) return;
+    btn.disabled = !has;
+    $("runnote").textContent = has
+      ? "Replays the recorded run of this configuration."
+      : "No recorded run for this cell line. Nothing to replay.";
+  }
+  recordedGuard();
 
   /* ---------- benchmark ---------- */
   [{ label: "A549 lung · compound never seen in training", a: 0.56, b: 0.26 },
